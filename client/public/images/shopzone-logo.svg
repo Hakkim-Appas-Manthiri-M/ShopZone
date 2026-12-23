@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" width="200" height="220" role="img" aria-label="ShopZone logo">
+  <defs>
+    <linearGradient id="sz-handle" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#6A3FE3" />
+      <stop offset="50%" stop-color="#226CEC" />
+      <stop offset="100%" stop-color="#0AA7B0" />
+    </linearGradient>
+
+    <linearGradient id="sz-bag-body" x1="10%" y1="0%" x2="90%" y2="85%">
+      <stop offset="0%" stop-color="#6D3FE4" />
+      <stop offset="46%" stop-color="#1E7BEF" />
+      <stop offset="100%" stop-color="#08AAA8" />
+    </linearGradient>
+
+    <linearGradient id="sz-left-fold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A4AE8" />
+      <stop offset="55%" stop-color="#1D54DE" />
+      <stop offset="100%" stop-color="#123AC0" />
+    </linearGradient>
+
+    <linearGradient id="sz-right-fold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9A32" />
+      <stop offset="45%" stop-color="#FB583D" />
+      <stop offset="100%" stop-color="#F23F6B" />
+    </linearGradient>
+
+    <linearGradient id="sz-pin-ribbon" x1="5%" y1="25%" x2="95%" y2="85%">
+      <stop offset="0%" stop-color="#F9484E" />
+      <stop offset="42%" stop-color="#FF5F26" />
+      <stop offset="78%" stop-color="#FF8626" />
+      <stop offset="100%" stop-color="#FFA52E" />
+    </linearGradient>
+
+    <linearGradient id="sz-s-grad" x1="0%" y1="20%" x2="100%" y2="60%">
+      <stop offset="0%" stop-color="#6B3CE0" />
+      <stop offset="44%" stop-color="#206AEF" />
+      <stop offset="78%" stop-color="#0B9CD8" />
+      <stop offset="100%" stop-color="#07A9AC" />
+    </linearGradient>
+
+    <linearGradient id="sz-z-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1F7EEE" />
+      <stop offset="100%" stop-color="#07A8AC" />
+    </linearGradient>
+
+    <linearGradient id="sz-z-bot" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#F74B58" />
+      <stop offset="52%" stop-color="#FF652C" />
+      <stop offset="100%" stop-color="#FF962C" />
+    </linearGradient>
+
+    <clipPath id="sz-bag-clip">
+      <path d="M56 54 H144 C150 54 155 58 156 64 L169 167 C170 175 164 182 156 182 H44 C36 182 30 175 31 167 L44 64 C45 58 50 54 56 54 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- Handle arch -->
+  <path
+    d="M72 67 V50 C72 29 84 17 100 17 C116 17 128 29 128 50 V67"
+    fill="none"
+    stroke="url(#sz-handle)"
+    stroke-width="11"
+    stroke-linecap="round"
+  />
+
+  <!-- Bag body -->
+  <g clip-path="url(#sz-bag-clip)">
+    <rect x="26" y="50" width="148" height="136" fill="url(#sz-bag-body)" />
+
+    <!-- Diagonal glossy teal sweep -->
+    <path d="M62 50 L166 50 L169 124 C136 101 96 76 62 50 Z" fill="#09A8AA" opacity="0.34" />
+
+    <!-- Left cobalt curved wing -->
+    <path d="M29 58 C54 78 69 116 70 184 H27 Z" fill="url(#sz-left-fold)" />
+    <path d="M29 102 C48 118 55 150 53 184 H40 C43 150 38 126 29 112 Z" fill="#328BFF" opacity="0.58" />
+
+    <!-- Right warm sunset coral/amber fold -->
+    <path d="M169 86 C165 126 146 164 114 184 H174 Z" fill="url(#sz-right-fold)" />
+    <path d="M165 76 C170 98 172 126 171 152 C164 128 157 106 152 92 Z" fill="#FFA238" opacity="0.88" />
+  </g>
+
+  <!-- Handle white eyelet sockets -->
+  <circle cx="72" cy="68" r="9.5" fill="#FFFFFF" />
+  <circle cx="72" cy="68" r="4.6" fill="url(#sz-handle)" />
+  <circle cx="128" cy="68" r="9.5" fill="#FFFFFF" />
+  <circle cx="128" cy="68" r="4.6" fill="url(#sz-handle)" />
+
+  <!-- Outer sunset location-pin ribbon -->
+  <path
+    d="M55 117
+       C55 86 75 66 100 66
+       C132 66 154 93 146 128
+       C140 156 120 182 105 202
+       C102 206 98 206 95 202
+       C78 180 55 152 55 117 Z"
+    fill="url(#sz-pin-ribbon)"
+  />
+
+  <!-- Soft blue-teal crown draping around top of pin -->
+  <path
+    d="M65 92 C78 71 106 62 130 75 C142 82 149 95 150 111 C143 94 128 80 109 76 C92 73 77 79 65 92 Z"
+    fill="#1085C8"
+    opacity="0.6"
+  />
+
+  <!-- Deep coral lower-right wrap -->
+  <path
+    d="M144 98
+       C154 115 154 137 143 157
+       C134 174 119 189 105 202
+       C102 206 98 206 95 202
+       C112 183 132 158 140 132
+       C144 119 145 109 144 98 Z"
+    fill="url(#sz-right-fold)"
+    opacity="0.92"
+  />
+
+  <!-- Clean white circular centerpiece with single exact downward pin notch -->
+  <path
+    d="M112 161.3
+       L100 176.5
+       L88 161.3
+       A44 44 0 1 1 112 161.3 Z"
+    fill="#FFFFFF"
+  />
+
+  <!-- Bold stylized Z (upper blue-teal, lower coral-orange) -->
+  <path
+    d="M101 106 H127 L127 112.5 L105.5 135.5 H127 V142.5 H93 V136 L114.5 113 H101 Z"
+    fill="url(#sz-z-top)"
+  />
+  <!-- Lower coral-orange sweep covering bottom half of Z -->
+  <path
+    d="M107.5 123 L93 136 V142.5 H127 V135.5 H105.5 L117 123 Z"
+    fill="url(#sz-z-bot)"
+  />
+
+  <!-- Bold stylized S whose lower tail sweeps smoothly across Z toward the sparkle -->
+  <path
+    d="M97.5 105.5
+       C91 97.5 76 96.8 69.5 105.5
+       C64.2 112.7 69.5 120.5 81.5 123
+       C89.5 124.7 92.8 126.8 91.2 130.8
+       C89.2 135.8 79.5 136.2 71.5 130.8
+       L67.5 136.8
+       C77.5 144.8 96 144.8 108.5 135.2
+       C119.5 126.8 128 118.2 134.8 109.8
+       C123.5 118.2 109.8 126.5 96.2 129.6
+       C99.5 123.8 95.8 118.2 84.5 115.8
+       C77.5 114.3 76.2 111 78.2 108.2
+       C81.2 104 89.2 104.8 93.8 110.8 Z"
+    fill="url(#sz-s-grad)"
+  />
+
+  <!-- 4-point teal sparkle star beside swoosh tip -->
+  <path
+    d="M135 100.5
+       Q135.7 105.8 141 106.5
+       Q135.7 107.2 135 112.5
+       Q134.3 107.2 129 106.5
+       Q134.3 105.8 135 100.5 Z"
+    fill="#0E93B5"
+  />
+</svg>
