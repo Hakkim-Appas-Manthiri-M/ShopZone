@@ -4,7 +4,7 @@ export async function connectDB() {
   const uri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/shopzone';
   try {
     const conn = await mongoose.connect(uri, {
-      serverSelectionTimeoutMS: 6000,
+      serverSelectionTimeoutMS: 15000,
     });
     console.log(`MongoDB connected: ${conn.connection.host}/${conn.connection.name}`);
   } catch (err) {

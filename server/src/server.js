@@ -19,11 +19,21 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Trust reverse proxy headers (Render / Railway / Nginx) for accurate rate limiting
+app.set('trust proxy', 1);
+
+// Normalize allowed CORS origins (strip spaces & trailing slashes)
+const allowedOrigins = process.env.CLIENT_URL
+  ? process.env.CLIENT_URL.split(',')
+      .map((url) => url.trim().replace(/\/+$/, ''))
+      .filter(Boolean)
+  : null;
+
 // Security & middleware
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(
   cors({
-    origin: process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',') : true,
+    origin: allowedOrigins?.length ? allowedOrigins : true,
     credentials: true,
   })
 );
