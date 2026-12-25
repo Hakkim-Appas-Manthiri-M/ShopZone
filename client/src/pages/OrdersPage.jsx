@@ -229,7 +229,7 @@ export default function OrdersPage() {
                                     isCompleted
                                       ? 'fw-bold text-success'
                                       : isActive
-                                      ? 'fw-bold text-primary'
+                                      ? 'fw-bold text-success'
                                       : 'fw-medium text-muted'
                                   }`}
                                   style={{ fontSize: '0.78rem' }}

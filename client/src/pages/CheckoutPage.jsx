@@ -243,7 +243,7 @@ export default function CheckoutPage() {
                       checked={paymentMethod === m.id}
                       onChange={() => setPaymentMethod(m.id)}
                     />
-                    <m.icon size={18} className="text-primary" />
+                    <m.icon size={18} style={{ color: '#059669' }} />
                     <div>
                       <div className="fw-semibold small">{m.label}</div>
                       <div className="text-muted" style={{ fontSize: '0.75rem' }}>{m.desc}</div>

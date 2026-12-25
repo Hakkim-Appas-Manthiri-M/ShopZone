@@ -110,7 +110,7 @@ export default function CartPage() {
                       </button>
                     </div>
                     <div className="d-flex align-items-center gap-3">
-                      <span className="fw-bold sz-tabular fs-6">
+                      <span className="fw-bold sz-tabular fs-6" style={{ color: '#059669' }}>
                         ₹{(item.price * item.quantity).toFixed(2)}
                       </span>
                       <button
@@ -136,7 +136,7 @@ export default function CartPage() {
             {/* Promo code */}
             <form onSubmit={applyCoupon} className="d-flex gap-2 mb-2">
               <div className="position-relative flex-grow-1">
-                <Tag size={14} className="text-muted position-absolute top-50 start-0 translate-middle-y ms-3" />
+                <Tag size={14} className="position-absolute top-50 start-0 translate-middle-y ms-3" style={{ color: '#059669' }} />
                 <input
                   type="text"
                   value={code}

@@ -26,15 +26,6 @@ const POPULAR_TERMS = [
   'Backpack',
 ];
 
-const RECOMMENDED_CATEGORIES = [
-  { label: 'Electronics', category: 'Electronics' },
-  { label: 'Fashion', category: 'Fashion' },
-  { label: 'Home & Living', category: 'Home & Living' },
-  { label: 'Accessories', category: 'Accessories' },
-  { label: 'Beauty', category: 'Beauty' },
-  { label: 'Sports', category: 'Sports' },
-];
-
 function loadRecentSearches() {
   try {
     const raw = localStorage.getItem(RECENT_KEY);
@@ -163,16 +154,6 @@ export default function SearchModal({ open, onClose }) {
     return () => clearTimeout(timer);
   }, [query]);
 
-  // Match a representative product image for each category card
-  const recommendedCards = useMemo(() => {
-    return RECOMMENDED_CATEGORIES.map((c) => {
-      const match = catalog.find(
-        (p) => p.category?.toLowerCase() === c.category.toLowerCase() && p.images?.[0]
-      );
-      return { ...c, image: match?.images?.[0] || '' };
-    });
-  }, [catalog]);
-
   // Pick trending products (top rated / featured)
   const trendingProducts = useMemo(() => {
     const featured = catalog.filter((p) => p.featured);
@@ -226,11 +207,6 @@ export default function SearchModal({ open, onClose }) {
     recordRecent(term, image);
     onClose();
     navigate(`/shop?q=${encodeURIComponent(term)}`);
-  };
-
-  const handleCategoryClick = (category) => {
-    onClose();
-    navigate(`/shop?category=${encodeURIComponent(category)}`);
   };
 
   const handleProductClick = (product) => {
@@ -318,13 +294,12 @@ export default function SearchModal({ open, onClose }) {
             </button>
 
             <div className="sz-search-pill flex-grow-1 min-w-0">
-              <Search size={18} className="text-muted flex-shrink-0" />
               <input
                 ref={inputRef}
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search headphones, watches, fashion..."
+                placeholder="Search for Products, Brands and More"
                 className="sz-search-pill-input min-w-0"
                 enterKeyHint="search"
               />
@@ -354,7 +329,7 @@ export default function SearchModal({ open, onClose }) {
           </form>
 
           {voiceNote && (
-            <div className="small fw-medium mt-1 ps-5" style={{ fontSize: '0.78rem', color: '#99f6e4' }}>
+            <div className="small fw-medium mt-1 ps-5" style={{ fontSize: '0.78rem', color: '#059669' }}>
               {voiceNote}
             </div>
           )}
@@ -385,7 +360,8 @@ export default function SearchModal({ open, onClose }) {
                     <button
                       type="button"
                       onClick={() => setEditMode((v) => !v)}
-                      className="sz-search-text-btn text-primary"
+                      className="sz-search-text-btn"
+                      style={{ color: '#059669' }}
                     >
                       {editMode ? 'Done' : 'Edit'}
                     </button>
@@ -452,30 +428,6 @@ export default function SearchModal({ open, onClose }) {
               </div>
             </section>
 
-            {/* Recommended Stores — soft light-blue card block matching reference */}
-            <section className="sz-recommended-panel">
-              <h2 className="sz-search-section-title mb-3">Recommended Stores</h2>
-              <div className="sz-recommended-grid">
-                {recommendedCards.map((cat) => (
-                  <button
-                    key={cat.category}
-                    type="button"
-                    onClick={() => handleCategoryClick(cat.category)}
-                    className="sz-recommended-card"
-                  >
-                    <div className="sz-recommended-img">
-                      {cat.image ? (
-                        <img src={cat.image} alt={cat.label} />
-                      ) : (
-                        <div className="sz-skeleton w-100 h-100 rounded-3" />
-                      )}
-                    </div>
-                    <span className="sz-recommended-label">{cat.label}</span>
-                  </button>
-                ))}
-              </div>
-            </section>
-
             {/* Trending Today */}
             {trendingProducts.length > 0 && (
               <section className="pb-3">
@@ -492,7 +444,7 @@ export default function SearchModal({ open, onClose }) {
                         <img src={p.images?.[0]} alt={p.name} />
                       </div>
                       <div className="sz-search-trending-title">{p.name}</div>
-                      <div className="fw-bold sz-tabular text-dark" style={{ fontSize: '0.84rem' }}>
+                      <div className="fw-bold sz-tabular" style={{ fontSize: '0.84rem', color: '#059669' }}>
                         ₹{p.price.toFixed(0)}
                       </div>
                     </Link>
@@ -586,7 +538,7 @@ export default function SearchModal({ open, onClose }) {
                       </div>
                     </div>
                     <div className="text-end flex-shrink-0">
-                      <div className="fw-bold sz-tabular text-dark" style={{ fontSize: '0.95rem' }}>
+                      <div className="fw-bold sz-tabular" style={{ fontSize: '0.95rem', color: '#059669' }}>
                         ₹{p.price.toFixed(0)}
                       </div>
                       {p.compareAtPrice > p.price && (

@@ -63,7 +63,7 @@ export default function AdminCoupons() {
         <div className="col-lg-4">
           <div className="sz-card p-4">
             <h6 className="fw-bold mb-3 d-flex align-items-center gap-2">
-              <Tag size={16} className="text-primary" /> Create Coupon
+              <Tag size={16} className="text-success" /> Create Coupon
             </h6>
             <form onSubmit={handleCreate} className="d-flex flex-column gap-3">
               <div>

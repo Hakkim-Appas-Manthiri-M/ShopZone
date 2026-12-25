@@ -109,7 +109,7 @@ export default function ProductCard({ product, index = 0 }) {
         </Link>
 
         <div className="mt-auto pt-1 d-flex flex-wrap align-items-baseline gap-2">
-          <span className="fw-bold sz-tabular" style={{ fontSize: '0.98rem', color: '#0f172a' }}>
+          <span className="fw-bold sz-tabular" style={{ fontSize: '0.98rem', color: '#059669' }}>
             ₹{Number(product.price).toFixed(2)}
           </span>
           {product.compareAtPrice && product.compareAtPrice > product.price && (

@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 function LoadingScreen() {
   return (
     <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '60vh' }}>
-      <div className="spinner-border text-primary" role="status">
+      <div className="spinner-border" style={{ color: '#059669' }} role="status">
         <span className="visually-hidden">Loading...</span>
       </div>
     </div>

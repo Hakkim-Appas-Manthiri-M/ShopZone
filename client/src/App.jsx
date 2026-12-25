@@ -35,10 +35,10 @@ function ScrollToTop() {
   return null;
 }
 
-function StorefrontLayout({ children, onOpenSearch }) {
+function StorefrontLayout({ children }) {
   return (
     <div className="d-flex flex-column min-vh-100">
-      <Navbar onOpenSearch={onOpenSearch} />
+      <Navbar />
       <main className="flex-grow-1">{children}</main>
       <Footer />
     </div>
@@ -75,9 +75,9 @@ export default function App() {
         <Route
           path="/*"
           element={
-            <StorefrontLayout onOpenSearch={() => setSearchOpen(true)}>
+            <StorefrontLayout>
               <Routes>
-                <Route path="/" element={<HomePage />} />
+                <Route path="/" element={<HomePage onOpenSearch={() => setSearchOpen(true)} />} />
                 <Route path="/shop" element={<ShopPage />} />
                 <Route path="/product/:id" element={<ProductDetailPage />} />
                 <Route path="/cart" element={<CartPage />} />

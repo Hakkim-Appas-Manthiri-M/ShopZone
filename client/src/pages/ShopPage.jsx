@@ -169,7 +169,7 @@ export default function ShopPage() {
       {/* Page Heading */}
       <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4 pb-3 border-bottom">
         <div>
-          <div className="text-primary fw-semibold small text-uppercase mb-1" style={{ letterSpacing: '0.05em' }}>
+          <div className="fw-semibold small text-uppercase mb-1" style={{ letterSpacing: '0.05em', color: '#0d9488' }}>
             ShopZone Catalog
           </div>
           <h1 className="fw-bold mb-1 h2">
@@ -218,19 +218,28 @@ export default function ShopPage() {
               </button>
 
               {q && (
-                <span className="badge rounded-pill bg-light text-dark border px-3 py-2 d-inline-flex align-items-center gap-1">
+                <span
+                  className="badge rounded-pill px-3 py-2 d-inline-flex align-items-center gap-1"
+                  style={{ background: '#ecfdf5', color: '#047857', border: '1px solid #a7f3d0' }}
+                >
                   Search: {q}
                   <X size={13} role="button" onClick={() => updateParam({ q: '' })} />
                 </span>
               )}
               {category !== 'All' && (
-                <span className="badge rounded-pill bg-light text-dark border px-3 py-2 d-inline-flex align-items-center gap-1">
+                <span
+                  className="badge rounded-pill px-3 py-2 d-inline-flex align-items-center gap-1"
+                  style={{ background: '#ecfdf5', color: '#047857', border: '1px solid #a7f3d0' }}
+                >
                   {category}
                   <X size={13} role="button" onClick={() => updateParam({ category: 'All' })} />
                 </span>
               )}
               {deals && (
-                <span className="badge rounded-pill bg-primary-subtle text-primary border px-3 py-2 d-inline-flex align-items-center gap-1">
+                <span
+                  className="badge rounded-pill px-3 py-2 d-inline-flex align-items-center gap-1"
+                  style={{ background: '#ecfdf5', color: '#047857', border: '1px solid #a7f3d0' }}
+                >
                   Deals
                   <X size={13} role="button" onClick={() => updateParam({ deals: false })} />
                 </span>

@@ -17,6 +17,7 @@ import {
 import api from '../api/client';
 import ProductCard from '../components/ProductCard';
 import { getHighlightIcon } from '../utils/highlightIcons';
+import { isTechProductCategory } from '../utils/categoryHelpers';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -314,7 +315,7 @@ export default function ProductDetailPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.22 }}
                 className="fw-bold sz-tabular"
-                style={{ fontSize: 'clamp(1.5rem, 6vw, 2rem)', color: '#0f172a' }}
+                style={{ fontSize: 'clamp(1.5rem, 6vw, 2rem)', color: '#059669' }}
               >
                 ₹{activePrice.toFixed(2)}
               </motion.span>
@@ -323,7 +324,7 @@ export default function ProductDetailPage() {
                   <span className="text-muted text-decoration-line-through sz-tabular" style={{ fontSize: 'clamp(0.95rem, 3.8vw, 1.2rem)' }}>
                     ₹{activeCompareAtPrice.toFixed(2)}
                   </span>
-                  <span className="badge rounded-pill bg-danger-subtle text-danger fw-bold px-2 py-1">
+                  <span className="badge rounded-pill bg-success-subtle text-success fw-bold px-2 py-1">
                     Save {discountPct}%
                   </span>
                 </>
@@ -441,7 +442,7 @@ export default function ProductDetailPage() {
               ].map((g) => (
                 <div className="col-sm-4" key={g.label}>
                   <div className="d-flex align-items-center gap-2 small text-muted p-2 rounded-3" style={{ background: '#f8fafc' }}>
-                    <g.icon size={15} className="text-primary flex-shrink-0" />
+                    <g.icon size={15} className="flex-shrink-0" style={{ color: '#059669' }} />
                     <span>{g.label}</span>
                   </div>
                 </div>
@@ -453,7 +454,8 @@ export default function ProductDetailPage() {
 
       {/* Redesigned Product Highlights, All Details (Section-by-Section), and Customer Reviews */}
       <div className="mt-5 d-flex flex-column gap-4">
-        {/* 1. Product Highlights (Collapsible) */}
+        {/* 1. Product Highlights (Collapsible) — shown ONLY for Mobiles, Laptops & Electronics */}
+        {isTechProductCategory(product.category) && (
         <section className="sz-pd-section">
           <button
             type="button"
@@ -508,8 +510,9 @@ export default function ProductDetailPage() {
             )}
           </AnimatePresence>
         </section>
+        )}
 
-        {/* 2. All Details — Specifications / Warranty / Manufacturer info (Collapsible) */}
+        {/* 2. All Details — Tech items get Specs/Warranty/Manufacturer tabs; normal items show only All details */}
         <section className="sz-pd-section">
           <button
             type="button"
@@ -533,149 +536,187 @@ export default function ProductDetailPage() {
                 className="overflow-hidden"
               >
                 <div className="px-3 px-md-4 pb-4 pt-3 border-top">
-                  {/* Horizontal Pill Tabs */}
-                  <div className="sz-details-tabs mb-4">
-                    {[
-                      { key: 'specs', label: 'Specifications' },
-                      { key: 'warranty', label: 'Warranty' },
-                      { key: 'manufacturer', label: 'Manufacturer info' },
-                    ].map((t) => (
-                      <button
-                        key={t.key}
-                        type="button"
-                        onClick={() => setDetailTab(t.key)}
-                        className={`sz-details-tab ${detailTab === t.key ? 'active' : ''}`}
-                      >
-                        {t.label}
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* Tab Content */}
-                  {detailTab === 'specs' && (() => {
-                    const groups =
-                      product.specGroups?.length > 0
-                        ? product.specGroups
-                        : product.specs?.length > 0
-                        ? [{ title: 'General Specifications', items: product.specs }]
-                        : [];
-
-                    if (groups.length === 0) {
-                      return (
-                        <p className="text-muted small mb-0">
-                          No detailed specifications added for this product yet.
-                        </p>
-                      );
-                    }
-
-                    return (
-                      <div className="d-flex flex-column gap-4">
-                        {groups.map((group, gIdx) => (
-                          <div key={gIdx}>
-                            <div className="sz-spec-group-title">{group.title}</div>
-                            <div className="sz-spec-grid">
-                              {(group.items || []).map((item, iIdx) => {
-                                const isFull =
-                                  (item.value || '').length > 44 ||
-                                  (group.items.length === 1 && iIdx === 0);
-                                return (
-                                  <div
-                                    key={iIdx}
-                                    className={`sz-spec-item ${isFull ? 'full' : ''}`}
-                                  >
-                                    <div className="sz-spec-label">{item.label}</div>
-                                    <div className="sz-spec-value">{item.value}</div>
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          </div>
+                  {isTechProductCategory(product.category) ? (
+                    <>
+                      {/* Horizontal Pill Tabs (Electronics / Mobiles / Laptops only) */}
+                      <div className="sz-details-tabs mb-4">
+                        {[
+                          { key: 'specs', label: 'Specifications' },
+                          { key: 'warranty', label: 'Warranty' },
+                          { key: 'manufacturer', label: 'Manufacturer info' },
+                        ].map((t) => (
+                          <button
+                            key={t.key}
+                            type="button"
+                            onClick={() => setDetailTab(t.key)}
+                            className={`sz-details-tab ${detailTab === t.key ? 'active' : ''}`}
+                          >
+                            {t.label}
+                          </button>
                         ))}
                       </div>
-                    );
-                  })()}
 
-                  {detailTab === 'warranty' && (() => {
-                    const w = product.warranty || {};
-                    const hasAny = w.summary || w.serviceType || w.covered || w.notCovered;
-                    if (!hasAny) {
-                      return (
-                        <p className="text-muted small mb-0">
-                          No warranty details added for this product yet.
-                        </p>
-                      );
-                    }
-                    return (
-                      <div className="d-flex flex-column gap-3">
-                        {w.summary && (
-                          <div>
-                            <div className="sz-spec-group-title mb-1">Warranty Summary</div>
-                            <p className="sz-spec-value mb-0">{w.summary}</p>
+                      {/* Tab Content */}
+                      {detailTab === 'specs' && (() => {
+                        const groups =
+                          product.specGroups?.length > 0
+                            ? product.specGroups
+                            : product.specs?.length > 0
+                            ? [{ title: 'General Specifications', items: product.specs }]
+                            : [];
+
+                        if (groups.length === 0) {
+                          return (
+                            <p className="text-muted small mb-0">
+                              No detailed specifications added for this product yet.
+                            </p>
+                          );
+                        }
+
+                        return (
+                          <div className="d-flex flex-column gap-4">
+                            {groups.map((group, gIdx) => (
+                              <div key={gIdx}>
+                                <div className="sz-spec-group-title">{group.title}</div>
+                                <div className="sz-spec-grid">
+                                  {(group.items || []).map((item, iIdx) => {
+                                    const isFull =
+                                      (item.value || '').length > 44 ||
+                                      (group.items.length === 1 && iIdx === 0);
+                                    return (
+                                      <div
+                                        key={iIdx}
+                                        className={`sz-spec-item ${isFull ? 'full' : ''}`}
+                                      >
+                                        <div className="sz-spec-label">{item.label}</div>
+                                        <div className="sz-spec-value">{item.value}</div>
+                                      </div>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            ))}
                           </div>
-                        )}
+                        );
+                      })()}
+
+                      {detailTab === 'warranty' && (() => {
+                        const w = product.warranty || {};
+                        const hasAny = w.summary || w.serviceType || w.covered || w.notCovered;
+                        if (!hasAny) {
+                          return (
+                            <p className="text-muted small mb-0">
+                              No warranty details added for this product yet.
+                            </p>
+                          );
+                        }
+                        return (
+                          <div className="d-flex flex-column gap-3">
+                            {w.summary && (
+                              <div>
+                                <div className="sz-spec-group-title mb-1">Warranty Summary</div>
+                                <p className="sz-spec-value mb-0">{w.summary}</p>
+                              </div>
+                            )}
+                            <div className="sz-spec-grid">
+                              {w.serviceType && (
+                                <div className="sz-spec-item full">
+                                  <div className="sz-spec-label">Warranty Service Type</div>
+                                  <div className="sz-spec-value">{w.serviceType}</div>
+                                </div>
+                              )}
+                              {w.covered && (
+                                <div className="sz-spec-item">
+                                  <div className="sz-spec-label">Covered in Warranty</div>
+                                  <div className="sz-spec-value">{w.covered}</div>
+                                </div>
+                              )}
+                              {w.notCovered && (
+                                <div className="sz-spec-item">
+                                  <div className="sz-spec-label">Not Covered in Warranty</div>
+                                  <div className="sz-spec-value">{w.notCovered}</div>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })()}
+
+                      {detailTab === 'manufacturer' && (() => {
+                        const m = product.manufacturerInfo || {};
+                        const hasAny = m.genericName || m.countryOfOrigin || m.manufacturer || m.packer;
+                        if (!hasAny) {
+                          return (
+                            <p className="text-muted small mb-0">
+                              No manufacturer information added for this product yet.
+                            </p>
+                          );
+                        }
+                        return (
+                          <div className="sz-spec-grid">
+                            {m.genericName && (
+                              <div className="sz-spec-item">
+                                <div className="sz-spec-label">Generic Name</div>
+                                <div className="sz-spec-value">{m.genericName}</div>
+                              </div>
+                            )}
+                            {m.countryOfOrigin && (
+                              <div className="sz-spec-item">
+                                <div className="sz-spec-label">Country of Origin</div>
+                                <div className="sz-spec-value">{m.countryOfOrigin}</div>
+                              </div>
+                            )}
+                            {m.manufacturer && (
+                              <div className="sz-spec-item full">
+                                <div className="sz-spec-label">Name and address of the Manufacturer</div>
+                                <div className="sz-spec-value">{m.manufacturer}</div>
+                              </div>
+                            )}
+                            {m.packer && (
+                              <div className="sz-spec-item full">
+                                <div className="sz-spec-label">Name and address of the Packer</div>
+                                <div className="sz-spec-value">{m.packer}</div>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })()}
+                    </>
+                  ) : (
+                    (() => {
+                      const items =
+                        product.specGroups?.length > 0
+                          ? product.specGroups.flatMap((g) => g.items || [])
+                          : product.specs || [];
+
+                      if (items.length === 0) {
+                        return (
+                          <p className="text-muted small mb-0">
+                            No additional product details added yet.
+                          </p>
+                        );
+                      }
+
+                      return (
                         <div className="sz-spec-grid">
-                          {w.serviceType && (
-                            <div className="sz-spec-item full">
-                              <div className="sz-spec-label">Warranty Service Type</div>
-                              <div className="sz-spec-value">{w.serviceType}</div>
-                            </div>
-                          )}
-                          {w.covered && (
-                            <div className="sz-spec-item">
-                              <div className="sz-spec-label">Covered in Warranty</div>
-                              <div className="sz-spec-value">{w.covered}</div>
-                            </div>
-                          )}
-                          {w.notCovered && (
-                            <div className="sz-spec-item">
-                              <div className="sz-spec-label">Not Covered in Warranty</div>
-                              <div className="sz-spec-value">{w.notCovered}</div>
-                            </div>
-                          )}
+                          {items.map((item, iIdx) => {
+                            const isFull =
+                              (item.value || '').length > 44 ||
+                              (items.length === 1 && iIdx === 0);
+                            return (
+                              <div
+                                key={iIdx}
+                                className={`sz-spec-item ${isFull ? 'full' : ''}`}
+                              >
+                                <div className="sz-spec-label">{item.label}</div>
+                                <div className="sz-spec-value">{item.value}</div>
+                              </div>
+                            );
+                          })}
                         </div>
-                      </div>
-                    );
-                  })()}
-
-                  {detailTab === 'manufacturer' && (() => {
-                    const m = product.manufacturerInfo || {};
-                    const hasAny = m.genericName || m.countryOfOrigin || m.manufacturer || m.packer;
-                    if (!hasAny) {
-                      return (
-                        <p className="text-muted small mb-0">
-                          No manufacturer information added for this product yet.
-                        </p>
                       );
-                    }
-                    return (
-                      <div className="sz-spec-grid">
-                        {m.genericName && (
-                          <div className="sz-spec-item">
-                            <div className="sz-spec-label">Generic Name</div>
-                            <div className="sz-spec-value">{m.genericName}</div>
-                          </div>
-                        )}
-                        {m.countryOfOrigin && (
-                          <div className="sz-spec-item">
-                            <div className="sz-spec-label">Country of Origin</div>
-                            <div className="sz-spec-value">{m.countryOfOrigin}</div>
-                          </div>
-                        )}
-                        {m.manufacturer && (
-                          <div className="sz-spec-item full">
-                            <div className="sz-spec-label">Name and address of the Manufacturer</div>
-                            <div className="sz-spec-value">{m.manufacturer}</div>
-                          </div>
-                        )}
-                        {m.packer && (
-                          <div className="sz-spec-item full">
-                            <div className="sz-spec-label">Name and address of the Packer</div>
-                            <div className="sz-spec-value">{m.packer}</div>
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })()}
+                    })()
+                  )}
                 </div>
               </motion.div>
             )}
@@ -727,7 +768,7 @@ export default function ProductDetailPage() {
                         <span className="fw-semibold small">{r.name}</span>
                       </div>
                       <span className="badge rounded-pill bg-success-subtle text-success sz-tabular d-inline-flex align-items-center gap-1 px-2 py-1">
-                        {r.rating} <Star size={11} fill="currentColor" />
+                        {r.rating} <Star size={11} fill="#f59e0b" color="#f59e0b" />
                       </span>
                     </div>
                     <p className="text-secondary small mb-0" style={{ lineHeight: 1.6 }}>

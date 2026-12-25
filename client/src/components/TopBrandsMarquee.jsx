@@ -388,8 +388,8 @@ export default function TopBrandsMarquee() {
     <section className="sz-brands-section py-4 py-md-5 border-bottom">
       <div className="container mb-3 mb-md-4 text-center">
         <div
-          className="text-primary fw-semibold small text-uppercase mb-1"
-          style={{ letterSpacing: '0.06em' }}
+          className="fw-semibold small text-uppercase mb-1"
+          style={{ letterSpacing: '0.06em', color: '#0d9488' }}
         >
           Official &amp; Popular Labels
         </div>

@@ -3,6 +3,7 @@ import { Plus, Search, Pencil, Trash2, X, Upload, Star, Layers } from 'lucide-re
 import api from '../../api/client';
 import { useToast } from '../../context/ToastContext';
 import { HIGHLIGHT_ICON_OPTIONS } from '../../utils/highlightIcons';
+import { isTechProductCategory } from '../../utils/categoryHelpers';
 
 const CATEGORIES = ['Electronics', 'Fashion', 'Home & Living', 'Beauty', 'Sports', 'Accessories'];
 
@@ -467,10 +468,12 @@ export default function AdminProducts() {
     }
   };
 
+  const isTechProduct = isTechProductCategory(form.category);
+
   const MODAL_TABS = [
     { key: 'basic', label: 'Basic & Variants' },
-    { key: 'specs', label: 'Highlights & Details' },
-    { key: 'warranty', label: 'Warranty & Info' },
+    { key: 'specs', label: isTechProduct ? 'Highlights & Details' : 'All Details' },
+    ...(isTechProduct ? [{ key: 'warranty', label: 'Warranty & Info' }] : []),
     { key: 'reviews', label: `Reviews (${productReviews.length})` },
   ];
 
@@ -658,7 +661,13 @@ export default function AdminProducts() {
                       <select
                         className="form-select sz-input"
                         value={form.category}
-                        onChange={(e) => setForm({ ...form, category: e.target.value })}
+                        onChange={(e) => {
+                          const nextCat = e.target.value;
+                          setForm({ ...form, category: nextCat });
+                          if (!isTechProductCategory(nextCat) && modalTab === 'warranty') {
+                            setModalTab('basic');
+                          }
+                        }}
                       >
                         {CATEGORIES.map((c) => (
                           <option key={c} value={c}>{c}</option>
@@ -868,10 +877,11 @@ export default function AdminProducts() {
                   </div>
                 )}
 
-                {/* TAB 2: PRODUCT HIGHLIGHTS & SECTION-BY-SECTION SPECIFICATIONS */}
+                {/* TAB 2: PRODUCT HIGHLIGHTS & SPECS (Tech) OR SIMPLE ALL DETAILS (Non-Tech) */}
                 {modalTab === 'specs' && (
                   <div className="d-flex flex-column gap-4">
-                    {/* Product Highlights Builder */}
+                    {/* Product Highlights Builder — Mobiles, Laptops & Electronics ONLY */}
+                    {isTechProduct && (
                     <div>
                       <div className="d-flex justify-content-between align-items-center mb-2">
                         <div>
@@ -921,22 +931,28 @@ export default function AdminProducts() {
                         </div>
                       )}
                     </div>
+                    )}
 
-                    {/* All Details — Section-by-Section Specs */}
+                    {/* All Details — Grouped Specs for Tech, Simple Key-Value Details for Non-Tech */}
                     <div>
                       <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                         <div>
-                          <label className="small fw-bold mb-0">All Details — Specification Sections</label>
+                          <label className="small fw-bold mb-0">
+                            {isTechProduct ? 'All Details — Specification Sections' : 'All Details'}
+                          </label>
                           <div className="text-muted" style={{ fontSize: '0.73rem' }}>
-                            Organize technical details by section (Display Features, Battery, Camera, General, etc.).
+                            {isTechProduct
+                              ? 'Organize technical details by section (Display Features, Battery, Camera, General, etc.).'
+                              : 'Add simple product details shown under All details (e.g. Material, Capacity, Dimensions).'}
                           </div>
                         </div>
-                        <button type="button" onClick={() => addSpecGroup('')} className="btn-sz-primary py-1 px-3 small">
-                          <Plus size={14} /> Add Section
+                        <button type="button" onClick={() => addSpecGroup(isTechProduct ? '' : 'Product Details')} className="btn-sz-primary py-1 px-3 small">
+                          <Plus size={14} /> {isTechProduct ? 'Add Section' : 'Add Details Group'}
                         </button>
                       </div>
 
-                      {/* Quick section preset chips */}
+                      {/* Quick section preset chips (Electronics / Mobiles / Laptops ONLY) */}
+                      {isTechProduct && (
                       <div className="d-flex flex-wrap gap-1 mb-3">
                         {SPEC_SECTION_PRESETS.filter(
                           (preset) => !form.specGroupRows.some((g) => g.title.toLowerCase() === preset.toLowerCase())
@@ -954,6 +970,7 @@ export default function AdminProducts() {
                             </button>
                           ))}
                       </div>
+                      )}
 
                       {form.legacySpecs?.length > 0 && form.specGroupRows.length === 0 && (
                         <div className="alert alert-info rounded-4 py-2 px-3 small d-flex flex-wrap justify-content-between align-items-center gap-2 border-0">
@@ -1032,8 +1049,8 @@ export default function AdminProducts() {
                   </div>
                 )}
 
-                {/* TAB 3: WARRANTY & MANUFACTURER INFO */}
-                {modalTab === 'warranty' && (
+                {/* TAB 3: WARRANTY & MANUFACTURER INFO (Tech categories ONLY) */}
+                {modalTab === 'warranty' && isTechProduct && (
                   <div className="d-flex flex-column gap-4">
                     <div>
                       <h6 className="fw-bold mb-3">Warranty</h6>

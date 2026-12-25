@@ -42,15 +42,21 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="container py-5">
+    <div
+      className="py-5"
+      style={{ background: 'linear-gradient(155deg, #f8fafc 0%, #f0fdfa 52%, #eff6ff 100%)' }}
+    >
+      <div className="container">
       <div className="row justify-content-center align-items-center" style={{ minHeight: '70vh' }}>
         <div className="col-md-7 col-lg-5">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="sz-card p-4 p-md-5"
+            className="sz-card overflow-hidden"
           >
+            <div style={{ height: 3, background: 'var(--sz-brand-chrome-bar)' }} />
+            <div className="p-4 p-md-5 bg-white">
             <div className="text-center mb-4">
               <span className="sz-brand-icon mb-3 mx-auto" style={{ width: 50, height: 50 }}>
                 <img src="/images/shopzone-logo.svg" alt="ShopZone logo" />
@@ -58,8 +64,12 @@ export default function RegisterPage() {
               <h2 className="fw-bold mb-1">Create your account</h2>
               <p className="text-muted small mb-0">
                 Already a member?{' '}
-                <Link to="/login" className="fw-semibold text-decoration-none">
-                  Sign in
+                <Link
+                  to="/login"
+                  className="fw-semibold text-decoration-none"
+                  style={{ color: '#059669' }}
+                >
+                  Login
                 </Link>
               </p>
             </div>
@@ -125,13 +135,15 @@ export default function RegisterPage() {
                   className="form-control sz-input"
                 />
               </div>
-              <button type="submit" disabled={loading} className="btn-sz-primary w-100 py-3">
+              <button type="submit" disabled={loading} className="btn-sz-brand w-100 py-3">
                 {loading ? 'Creating account...' : 'Create Account'}
                 {!loading && <ArrowRight size={17} />}
               </button>
             </form>
+            </div>
           </motion.div>
         </div>
+      </div>
       </div>
     </div>
   );

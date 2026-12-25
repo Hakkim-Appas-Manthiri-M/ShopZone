@@ -65,7 +65,7 @@ export default function CartDrawer() {
             {items.length > 0 && (
               <div className="px-4 py-3 border-bottom" style={{ backgroundColor: '#f8fafc' }}>
                 <div className="d-flex align-items-center gap-2 small mb-2">
-                  <Truck size={15} className={remainingForFreeShipping === 0 ? 'text-success' : 'text-primary'} />
+                  <Truck size={15} style={{ color: '#059669' }} />
                   {remainingForFreeShipping === 0 ? (
                     <span className="fw-semibold text-success">You unlocked FREE Standard Shipping!</span>
                   ) : (

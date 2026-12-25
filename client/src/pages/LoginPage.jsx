@@ -38,44 +38,62 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="container py-5">
+    <div
+      className="py-5"
+      style={{ background: 'linear-gradient(155deg, #f8fafc 0%, #f0fdfa 52%, #eff6ff 100%)' }}
+    >
+      <div className="container">
       <div className="row justify-content-center align-items-center" style={{ minHeight: '70vh' }}>
         <div className="col-lg-10 col-xl-9">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="sz-card overflow-hidden"
+            className="sz-card overflow-hidden position-relative"
           >
+            <div style={{ height: 3, background: 'var(--sz-brand-chrome-bar)' }} />
             <div className="row g-0">
               <div
                 className="col-md-5 d-none d-md-flex flex-column justify-content-center p-5"
-                style={{ background: 'linear-gradient(155deg, #f1f5f9 0%, #e0ecff 100%)' }}
+                style={{ background: 'var(--sz-brand-chrome)' }}
               >
                 <div className="d-flex align-items-center gap-2 mb-4">
-                  <span className="sz-brand-icon">
+                  <span className="sz-logo-badge">
                     <img src="/images/shopzone-logo.svg" alt="ShopZone logo" />
                   </span>
-                  <span className="sz-display fw-bold fs-5">
-                    Shop<span className="sz-brand-word-gradient">Zone</span>
+                  <span className="sz-display fw-bold fs-5 text-white">
+                    Shop<span className="sz-brand-word-logo">Zone</span>
                   </span>
                 </div>
-                <h3 className="fw-bold mb-3" style={{ lineHeight: 1.2 }}>
+                <h3 className="fw-bold text-white mb-3" style={{ lineHeight: 1.2 }}>
                   Welcome back to calm shopping.
                 </h3>
-                <p className="text-secondary small mb-4" style={{ lineHeight: 1.7 }}>
+                <p className="small mb-4" style={{ lineHeight: 1.7, color: 'rgba(236, 253, 245, 0.78)' }}>
                   Log in to track your orders, manage saved favorites, and enjoy faster checkout.
                 </p>
-                <div className="d-flex flex-column gap-3 pt-2 border-top border-primary-subtle">
+                <div
+                  className="d-flex flex-column gap-3 pt-3"
+                  style={{ borderTop: '1px solid rgba(110, 231, 183, 0.2)' }}
+                >
                   {[
                     { icon: Truck, text: 'Fast delivery & live order tracking' },
                     { icon: Heart, text: 'Synced wishlist across devices' },
                     { icon: ShieldCheck, text: 'Protected, encrypted checkout' },
                   ].map((item) => (
-                    <div key={item.text} className="d-flex align-items-center gap-2 small text-secondary fw-medium">
+                    <div
+                      key={item.text}
+                      className="d-flex align-items-center gap-2 small fw-medium"
+                      style={{ color: '#ecfdf5' }}
+                    >
                       <span
-                        className="rounded-circle bg-white d-inline-flex align-items-center justify-content-center shadow-sm flex-shrink-0"
-                        style={{ width: 28, height: 28, color: '#2563eb' }}
+                        className="rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0"
+                        style={{
+                          width: 28,
+                          height: 28,
+                          background: 'rgba(52, 211, 153, 0.16)',
+                          border: '1px solid rgba(110, 231, 183, 0.32)',
+                          color: '#6ee7b7',
+                        }}
                       >
                         <item.icon size={14} />
                       </span>
@@ -85,11 +103,15 @@ export default function LoginPage() {
                 </div>
               </div>
 
-              <div className="col-md-7 p-4 p-md-5">
+              <div className="col-md-7 p-4 p-md-5 bg-white">
                 <h2 className="fw-bold mb-1">Login</h2>
                 <p className="text-muted small mb-4">
                   New to ShopZone?{' '}
-                  <Link to="/register" className="fw-semibold text-decoration-none">
+                  <Link
+                    to="/register"
+                    className="fw-semibold text-decoration-none"
+                    style={{ color: '#059669' }}
+                  >
                     Create an account
                   </Link>
                 </p>
@@ -134,7 +156,7 @@ export default function LoginPage() {
                       </button>
                     </div>
                   </div>
-                  <button type="submit" disabled={loading} className="btn-sz-primary w-100 py-3">
+                  <button type="submit" disabled={loading} className="btn-sz-brand w-100 py-3">
                     {loading ? 'Continuing...' : 'Continue'}
                     {!loading && <ArrowRight size={17} />}
                   </button>
@@ -143,6 +165,7 @@ export default function LoginPage() {
             </div>
           </motion.div>
         </div>
+      </div>
       </div>
     </div>
   );

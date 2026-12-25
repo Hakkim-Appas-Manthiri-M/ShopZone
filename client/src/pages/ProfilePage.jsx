@@ -58,7 +58,7 @@ export default function ProfilePage() {
           <div className="d-flex flex-wrap align-items-center gap-3 pb-4 mb-4 border-bottom">
             <span
               className="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold text-white fs-4"
-              style={{ width: 64, height: 64, background: isAdmin ? '#2563eb' : '#0f172a' }}
+              style={{ width: 64, height: 64, background: isAdmin ? '#d97706' : '#0d9488' }}
             >
               {user?.name?.charAt(0).toUpperCase()}
             </span>
@@ -66,7 +66,14 @@ export default function ProfilePage() {
               <h2 className="fw-bold h4 mb-1 d-flex align-items-center gap-2">
                 {user?.name}
                 {isAdmin && (
-                  <span className="badge rounded-pill bg-primary-subtle text-primary small fw-semibold d-inline-flex align-items-center gap-1">
+                  <span
+                    className="badge rounded-pill small fw-semibold d-inline-flex align-items-center gap-1"
+                    style={{
+                      background: '#ecfdf5',
+                      color: '#047857',
+                      border: '1px solid #a7f3d0',
+                    }}
+                  >
                     <ShieldCheck size={13} /> admin
                   </span>
                 )}
